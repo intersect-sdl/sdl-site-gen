@@ -39,7 +39,7 @@
 				<Li><a href=/docs/user/user-guide>User Guide</a>: Learn how to log in, create content, and navigate workspaces</Li>
 				<Li><a href=/docs/user/workspaces>Workspaces & Navigation</a>: Organize your projects and data semantically</Li>
 				<Li><a href=/docs/user/semantic-editing>Semantic Content Blocks</a>: Use and annotate typed blocks of content</Li>
-				<Li><a href=/docs/user//docs/user/searching>Searching and Filtering Data</a>: Find what you need across semantic layers</Li>
+				<!-- <Li><a href=/docs/user/searching>Searching and Filtering Data</a>: Find what you need across semantic layers</Li> -->
 				<!-- <Li><a href=/docs/user/import-export>Importing and Exporting</a>: Work with external formats like Turtle, CSV, or JSON-LD</Li> -->
 			</List>
 		</section>
@@ -60,7 +60,7 @@
 				<Li>Visit the <a href=/docs/user/user-faq>FAQ</a> or <a href=https://community.sdl.example.org>Community Forum</a></Li>
 				<Li>Report bugs or suggest improvements on <a href="https://code.ornl.gov/intersect/data/acl" rel="external">GitLab</a></Li>
 			</List>
-			<P>We’re glad you’re here. Let’s build better science, together.</P>
+			<P>We're glad you're here. Let's build better science, together.</P>
 		</section>
 	</article>
 </main>
