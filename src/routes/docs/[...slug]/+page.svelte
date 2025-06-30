@@ -18,9 +18,9 @@
 <MetaTags {title} {description} />
 
 <main
-	class="ml-96 h-full min-w-0 flex-auto divide-y p-2 lg:static lg:max-h-full lg:overflow-visible dark:divide-gray-700"
+	class="ml-96"
 >
-	<article id="mainContent" class="prose prose-slate dark:prose-invert max-w-none">
+	<article class="prose lg:prose-xl prose-slate dark:prose-invert">
 		<!-- Title -->
 		<hgroup>
 			<h1>{data.post.meta.title}</h1>

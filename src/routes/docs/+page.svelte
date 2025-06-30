@@ -1,6 +1,5 @@
 <script lang="ts">
 	import '../../app.css';
-	import Header from '../header.svelte';
 	import type { PageData } from './$types';
 	import { Li, List, Heading, P } from 'flowbite-svelte';
 	import { MetaTags } from 'svelte-meta-tags';
@@ -15,9 +14,9 @@
 <MetaTags {title} {description} />
 
 <main
-	class="ml-96 h-full min-w-0 flex-auto divide-y p-2 lg:static lg:max-h-full lg:overflow-visible dark:divide-gray-700"
+	class="ml-96"
 >
-	<article class="prose prose-slate dark:prose-invert">
+	<article class="prose lg:prose-xl prose-slate dark:prose-invert">
 		<Heading tag="h2">Welcome to the SDL Documentation</Heading>
 		<P
 			>The Scientific Data Layer (SDL) provides a flexible and extensible ecosystem for managing
