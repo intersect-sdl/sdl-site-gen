@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { Card, Li, List, Heading } from 'flowbite-svelte';
+	import { Card, Heading, Li, List, P } from 'flowbite-svelte';
 	import { MetaTags } from 'svelte-meta-tags';
 
 	let title = 'Scientific Data Layer';
@@ -16,21 +16,83 @@
 	<title>Scientific Data Layer (SDL)</title>
 </svelte:head>
 
-<main class="mx-auto h-full max-w-5xl px-4 py-12">
-	<section class="mb-16">
-		<h2 class="mb-4 text-2xl font-semibold">What is SDL?</h2>
+<main class="prose prose-slate dark:prose-invert mx-auto max-w-5xl">
+	<section>
+		<Heading tag="h2">What is SDL?</Heading>
 		<p>
 			The Scientific Data Layer (SDL) is a system-of-systems architecture that enables seamless
 			scientific data management using semantic web technologies. Built with a microservices
 			approach and linked data principles, SDL empowers researchers, developers, and institutions to
 			manage, explore, and interlink scientific knowledge with precision and purpose.
 		</p>
+		<section>
+			<Heading tag="h3">Why Scientific Data Management Is Challenging</Heading>
+			<P>
+				Modern scientific research generates vast, heterogeneous, and often siloed datasets. These
+				datasets vary in structure, format, and provenance, making them hard to:
+			</P>
+			<List tag="ul">
+				<Li>Discover and access across domains</Li>
+				<Li>Reuse or reproduce reliably</Li>
+				<Li>Integrate into collaborative workflows</Li>
+				<Li>Annotate with consistent metadata</Li>
+				<Li>Track across evolving experiments or publications</Li>
+			</List>
+			<P
+				>Traditional data repositories often fail to meet the needs of interdisciplinary teams
+				working with complex data life cycles and distributed infrastructures.
+			</P>
+		</section>
+		<section>
+			<Heading tag="h3">How SDL Improves the Current Situation</Heading>
+			<P>SDL introduces a semantic foundation for managing scientific data:</P>
+			<List tag="ul">
+				<Li><b>Linked Data</b> Every resource is URI-addressable, typed, and queryable</Li>
+				<Li
+					><b>Ontologies</b> SDL supports domain-specific vocabularies (e.g., DCAT, SSN, PROV,
+					DoCO)for meaningful classification
+				</Li>
+				<Li
+					><b>Modular Microservices</b> Each capability (cataloging, storage, provenance, content
+					management) is handled by a dedicated service
+				</Li>
+				<Li>
+					<b>Workspace Model</b> Researchers organize content semantically within shareable,
+					customizable spaces
+				</Li>
+				<Li
+					><b>Dynamic UI</b> Interfaces render data and metadata based on RDF types, enabling
+					flexible, reusable tools
+				</Li>
+			</List>
+			<P>These features bridge the gap between raw data and curated knowledge.</P>
+		</section>
+		<section>
+			<Heading tag="h3">Supporting FAIR Data Principles</Heading>
+			<P>SDL is designed to support the FAIR data principles:</P>
+			<List tag="ul">
+				<Li><b>Findable</b>: Rich metadata with persistent URIs, indexed by class and context</Li>
+				<Li>
+					<b>Accessible</b> Content is served through HTTP using standard RDF serializations and APIs
+				</Li>
+				<Li>
+					<b>Interoperable</b> Data is aligned with shared ontologies and stored in machine-readable
+					formats
+				</Li>
+				<Li>
+					<b>Reusable</b> Provenance, annotations, and versioning support reproducibility and
+					long-term value
+				</Li>
+			</List>
+			<P>By embedding FAIR principles into the platform’s architecture, SDL enables more collaborative, transparent, and durable science.
+			</P>
+		</section>
 	</section>
 
-	<section class="mb-16 grid grid-cols-1 gap-8 md:grid-cols-2">
+	<section class="grid grid-cols-1 gap-8 md:grid-cols-2">
 		<Card class="p-4 sm:p-6 md:p-8">
-			<h3 class="mb-2 text-xl font-semibold">Frontend Overview</h3>
-			<p>
+			<h3 class="mt-0">Frontend Overview</h3>
+			<p class="mb-0">
 				The SDL frontend is a modern, workspace-driven interface built with
 				<strong>SvelteKit</strong>. Inspired by tools like Notion, it supports semantic blocks,
 				multiple workspaces, and dynamic UI rendering based on RDF data types. It integrates
@@ -39,9 +101,9 @@
 			</p>
 		</Card>
 
-		<Card class="p-4 sm:p-6 md:p-8"
-			><h3 class="mb-2 text-xl font-semibold">Backend Overview</h3>
-			<p>
+		<Card class="py-4 sm:py-6 md:p-8">
+			<h3 class="mt-0">Backend Overview</h3>
+			<p class="mb-0">
 				The backend architecture is composed of Python microservices following the Linked Data
 				Platform (LDP) standard. Key services include a <strong>catalog</strong>,
 				<strong>registry</strong>, <strong>repository</strong>,
@@ -52,11 +114,11 @@
 	</section>
 
 	<section>
-		<h2 class="mb-4 text-2xl font-semibold">Documentation</h2>
-		<div class="mb-16 grid grid-cols-1 gap-8 md:grid-cols-2">
+		<h2>Documentation</h2>
+		<div class="grid grid-cols-1 gap-8 md:grid-cols-2">
 			<Card class="p-4 sm:p-6 md:p-8">
-				<h3 class="mb-2 text-lg font-semibold">For Users</h3>
-				<ul class="list-inside list-disc space-y-1">
+				<h3 class="mt-0">For Users</h3>
+				<List tag="ul" class="mb-0">
 					<li>
 						<a href="/docs/user/user_guide" class="text-blue-600 hover:underline">User Guide</a>
 					</li>
@@ -70,11 +132,11 @@
 							>Semantic Content Blocks</a
 						>
 					</li>
-				</ul>
+				</List>
 			</Card>
-
 			<Card class="p-4 sm:p-6 md:p-8">
-				<ul class="list-inside list-disc space-y-1">
+				<h3 class="mt-0">For Developers</h3>
+				<List tag="ul" class="mb-0">
 					<li>
 						<a href="/docs/architecture" class="text-blue-600 hover:underline"
 							>Architecture Overview</a
@@ -87,11 +149,14 @@
 						>
 					</li>
 					<li>
-						<a href="/storybook" target="_blank" rel="external" class="text-blue-600 hover:underline"
-							>Component Library (Storybook)</a
+						<a
+							href="/storybook"
+							target="_blank"
+							rel="external"
+							class="text-blue-600 hover:underline">Component Library (Storybook)</a
 						>
 					</li>
-				</ul>
+				</List>
 			</Card>
 		</div>
 	</section>
