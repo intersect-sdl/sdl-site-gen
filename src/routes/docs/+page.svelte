@@ -36,30 +36,29 @@
 			<Heading tag="h3">👤 User Documentation</Heading>
 			<P>For researchers, authors, data stewards, and other users working within the SDL interface.</P>
 			<List>
-				<Li>[User Guide](/docs/user/user-guide): Learn how to log in, create content, and navigate workspaces</Li>
-				<Li>[Workspaces & Navigation](/docs/user/workspaces): Organize your projects and data semantically</Li>
-				<Li>[Semantic Content Blocks](/docs/user/semantic-editing): Use and annotate typed blocks of content</Li>
-				<Li>[Searching and Filtering Data](/docs/user/searching): Find what you need across semantic layers</Li>
-				<Li>[Importing and Exporting](/docs/user/import-export): Work with external formats like Turtle, CSV, or JSON-LD</Li>
+				<Li><a href=/docs/user/user-guide>User Guide</a>: Learn how to log in, create content, and navigate workspaces</Li>
+				<Li><a href=/docs/user/workspaces>Workspaces & Navigation</a>: Organize your projects and data semantically</Li>
+				<Li><a href=/docs/user/semantic-editing>Semantic Content Blocks</a>: Use and annotate typed blocks of content</Li>
+				<Li><a href=/docs/user//docs/user/searching>Searching and Filtering Data</a>: Find what you need across semantic layers</Li>
+				<!-- <Li><a href=/docs/user/import-export>Importing and Exporting</a>: Work with external formats like Turtle, CSV, or JSON-LD</Li> -->
 			</List>
 		</section>
 		<section>
 			<Heading tag="h3">👨‍💻 Developer Documentation</Heading>
 			<P>For platform engineers, backend developers, UI integrators, and data engineers contributing to or building on SDL.</P>
 			<List>
-				<Li>[Architecture Overview](/docs/dev-architecture): Understand the modular design and service boundaries</Li>
-				<Li>[API Reference](/docs/api): Endpoints for interacting with SDL services</Li>
-				<Li>[Ontology Integration](/docs/ontology): Use, extend, and align domain ontologies</Li>
-				<Li>[RDF Namespaces](/docs/rdf-namespaces): Overview of core and extended vocabularies</Li>
-				<Li>[Semantic Classes](/docs/semantic-classes): Common resource types and how they shape the UI</Li>
+				<Li><a href="/docs/architecture">Architecture Overview</a>: Understand the modular design and service boundaries</Li>
+				<Li><a href="/docs/api">API Reference</a>: Endpoints for interacting with SDL services</Li>
+				<Li><a href="/docs/ontology_integration">Ontology Integration</a>: Use, extend, and align domain ontologies</Li>
+				<Li><a href="/docs/namespace">RDF Namespaces</a>: Overview of core and extended vocabularies</Li>
+				<Li><a href="/docs/entity_overview">Semantic Classes</a>: Common resource types and how they shape the UI</Li>
 			</List>
 		</section>
 		<section>
 			<Heading tag="h3">Need Help?</Heading>
 			<List>
-				<Li>Visit the [FAQ](/docs/user/user-faq) or [Community Forum](https://community.sdl.example.org)</Li>
-				<Li>Report bugs or suggest improvements on [GitHub](https://github.com/sdl-project)</Li>
-				<Li>Contact [support@example.org](mailto:support@example.org)</Li>
+				<Li>Visit the <a href=/docs/user/user-faq>FAQ</a> or <a href=https://community.sdl.example.org>Community Forum</a></Li>
+				<Li>Report bugs or suggest improvements on <a href="https://code.ornl.gov/intersect/data/acl" rel="external">GitLab</a></Li>
 			</List>
 			<P>We’re glad you’re here. Let’s build better science, together.</P>
 		</section>
