@@ -20,7 +20,7 @@
 		backdrop={false}
 		{isOpen}
 		{closeSidebar}
-		class="overflow-y-clip top-88px z-50 w-90 overflow-x-hidden"
+		class="top-88px w-90 z-50 overflow-x-hidden overflow-y-clip"
 		position="absolute"
 		activeClass="p-2"
 		nonActiveClass="p-2"
@@ -36,7 +36,12 @@
 
 			{#each data.posts as post}
 				{#if post.meta && post.meta.published}
-					<SidebarItem label={post.meta.title} class={itemClass} spanClass="ms-3 overvlow-crop" href="/{post.meta.slug}" />
+					<SidebarItem
+						label={post.meta.title}
+						class={itemClass}
+						spanClass="ms-3 overvlow-crop"
+						href={post.meta.slug}
+					/>
 				{/if}
 			{/each}
 		</SidebarGroup>

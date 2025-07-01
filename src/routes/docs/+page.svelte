@@ -80,6 +80,9 @@
 					><a href="/docs/architecture">Architecture Overview</a>: Understand the modular design and
 					service boundaries</Li
 				>
+				<Li
+					><a href="/docs/backend/architecture">Backend Architecture Overview</a>:Overview of scalable scientific data management across a system-of-systems (SoS) architecture</Li
+				>
 				<Li><a href="/docs/api">API Reference</a>: Endpoints for interacting with SDL services</Li>
 				<Li
 					><a href="/docs/ontology_integration">Ontology Integration</a>: Use, extend, and align

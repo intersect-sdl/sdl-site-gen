@@ -17,9 +17,20 @@
 
 <MetaTags {title} {description} />
 
-<main
-	class="ml-96"
->
+<main class="ml-96">
+	{#if data.post.meta.toc}
+		<div class="relative">
+			<aside class="absolute right-0 top-0 block">
+				<nav>
+					<ul>
+						{#each data.post.meta.toc as tocEntry}
+							<li><a href={tocEntry.href}>{tocEntry.value}</a></li>
+						{/each}
+					</ul>
+				</nav>
+			</aside>
+		</div>
+	{/if}
 	<article class="prose lg:prose-xl prose-slate dark:prose-invert">
 		<!-- Title -->
 		<hgroup>
@@ -33,18 +44,6 @@
 					<span class="surface-4">&num;{category}</span>
 				{/each}
 			</div>
-		{/if}
-
-		{#if data.post.meta.toc}
-			<aside class="page-toc" style="">
-				<nav>
-					<ul>
-						{#each data.post.meta.toc as tocEntry}
-							<li><a href={tocEntry.href}>{tocEntry.value}</a></li>
-						{/each}
-					</ul>
-				</nav>
-			</aside>
 		{/if}
 
 		<!-- Post -->
