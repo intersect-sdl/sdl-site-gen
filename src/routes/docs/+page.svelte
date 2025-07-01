@@ -63,6 +63,13 @@
 			</List>
 		</section>
 		<section>
+			<Heading tag="h3">📦 Deployment</Heading>
+			<P>For everyone...</P>
+			<List>
+				<Li><a href="/docs/surveys/platform_survey">Platform Survey</a>: Learn how to gather the information necessary to create a new platform</Li>
+			</List>
+		</section>
+		<section>
 			<Heading tag="h3">👨‍💻 Developer Documentation</Heading>
 			<P
 				>For platform engineers, backend developers, UI integrators, and data engineers contributing
