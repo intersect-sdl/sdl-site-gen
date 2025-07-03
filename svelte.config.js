@@ -1,20 +1,9 @@
-import { mdsvex } from 'mdsvex';
 import adapter from '@sveltejs/adapter-static';
+import { doc_gen } from '@sdl/doc-gen';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
-// import remarkDefinitionList from 'remark-definition-list';
-// import remarkDirective from "remark-directive";
-// import remarkGfm from 'remark-gfm';
-
-const remarkPlugins = [
-	// remarkDirective,
-	// remarkDefinitionList,
-	// remarkGfm,
-]
-
 const config = {
-	//preprocess: [vitePreprocess(), mdsvex()],
-	preprocess: [vitePreprocess()],
+	preprocess: [doc_gen(), vitePreprocess()],
 	kit: {
 		adapter: adapter({
 			// default options are shown. On some platforms
@@ -26,7 +15,7 @@ const config = {
 			strict: true
 		})
 	},
-	extensions: ['.svelte', '.svx', '.md']
+	extensions: ['.svelte', '.md']
 };
 
 export default config;

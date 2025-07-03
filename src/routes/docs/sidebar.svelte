@@ -20,7 +20,7 @@
 		backdrop={false}
 		{isOpen}
 		{closeSidebar}
-		class="top-88px w-90 z-50 overflow-x-hidden overflow-y-clip"
+		class="lg:w-96 z-50"
 		position="absolute"
 		activeClass="p-2"
 		nonActiveClass="p-2"

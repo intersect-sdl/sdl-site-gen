@@ -1,0 +1,83 @@
+@prefix : <file:///Users/x8q/Projects/INTERSECT/ACL/frontend/apps/sdl-site/src/routes/platforms/platforms.ttl#> .
+@prefix features: <http://sdl.ornl.gov/features> .
+@prefix bessd: <http://sdl.ornl.gov/platform/05f76398-408b-4812-8856-a67b648b6d51> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+@prefix p: <http://sdl.ornl.gov/platform/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+@base <http://sdl.ornl.gov/platform/> .
+
+
+:
+    a dcat:Catalog , ldp:Container ;
+    dcterms:title "INTERSECT Scientific Platform Catalog" ;
+    dcterms:description "A catalog of SOSA platforms." ;
+    dcterms:issued "2025-06-30"^^xsd:date ;
+    dcat:resource bessd: , p:1524d713-2a14-465e-a9d6-70e196fd2da3 .
+
+# ---- BESSD ----
+bessd:
+    a dcat:Resource , sosa:Platform ;
+    dcterms:title "BESSD Platform" ;
+    dcterms:description "Platform supporting pperiments in the BESSD facility." ;
+    dcat:inCatalog p:catalog ;
+    dcterms:identifier "05f76398-408b-4812-8856-a67b648b6d51" ;
+    dcterms:creator p:org1 ;
+    sosa:hosts p:ee9de1f8-7f1d-4706-bb1e-0cf477d51749 .
+
+# ---- ACL ----
+p:1524d713-2a14-465e-a9d6-70e196fd2da3
+    a dcat:Resource , sosa:Platform ;
+    dcterms:title "ACL Platform" ;
+    dcterms:description "Automated Chemestry Laboratory." ;
+    dcat:inCatalog <> ;
+    dcterms:identifier "1524d713-2a14-465e-a9d6-70e196fd2da3" ;
+    dcterms:creator p:org1 .
+
+# ---- BESSD - SOILCOSM ----
+p:ee9de1f8-7f1d-4706-bb1e-0cf477d51749
+    a dcat:Resource , sosa:Platform ;
+    dcterms:title "SOILCOSM Platform" ;
+    dcterms:description "Platform for soil ecosystem experiments." ;
+    dcat:inCatalog <> ;
+    dcterms:identifier "ee9de1f8-7f1d-4706-bb1e-0cf477d51749" ;
+    dcterms:creator p:org1 .
+
+# ---- BESSD - SOILCOSM ----
+p:ee9de1f8-7f1d-4706-bb1e-0cf477d51749
+    a dcat:Resource , sosa:Platform ;
+    dcterms:title "APPL Platform" ;
+    dcterms:description "Platform for the Advanced Plant Phenotyping Laboratory (APPL)." ;
+    dcat:inCatalog <> ;
+    dcterms:identifier "ee9de1f8-7f1d-4706-bb1e-0cf477d51749" ;
+    dcterms:creator p:org1 .
+
+# ------------------------
+# The Observed Property
+# ------------------------
+features:plantHeight
+    a ssn:Property ;
+    dcterms:title "Plant Height" ;
+    dcterms:description "The measured height from soil to apical meristem." .
+
+# ---- Creator Organization ----
+p:org1
+    a foaf:Organization ;
+    foaf:name "Oak Ridge National Laboratory" ;
+    foaf:homepage <https://www.ornl.gov/> ;
+    dcterms:identifier "ornl" ;
+    vcard:hasAddress [
+        a vcard:Work ;
+        vcard:street-address "1 Bethel Valley Road" ;
+        vcard:locality "Oak Ridge" ;
+        vcard:region "Tennessee" ;
+        vcard:postal-code "37831" ;
+        vcard:country-name "United States"
+    ] ;
+    foaf:mbox <mailto:info@ornl.gov> .
