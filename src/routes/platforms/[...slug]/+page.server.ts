@@ -13,8 +13,3 @@ export const load = async ({ params }) => {
 
   return { post };
 };
-
-export const entries: EntryGenerator = () => {
-  const entries = getEntries('../../../platforms');
-  return entries;
-};

@@ -54,7 +54,7 @@
 						<SidebarItem
 							label={tocEntry.value}
 							spanClass="ms-3 overvlow-crop"
-							href={tocEntry.value}
+							href={tocEntry.slug}
 						/>
 					{/each}
 				</SidebarGroup>
