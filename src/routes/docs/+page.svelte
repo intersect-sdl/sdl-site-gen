@@ -36,7 +36,7 @@
 			</P>
 		</section>
 		<section>
-			<Heading tag="h3">👤 User Documentation</Heading>
+			<Heading tag="h3">User Documentation</Heading>
 			<P
 				>For researchers, authors, data stewards, and other users working within the SDL interface.</P
 			>
@@ -58,14 +58,14 @@
 			</List>
 		</section>
 		<section>
-			<Heading tag="h3">📦 Deployment</Heading>
+			<Heading tag="h3">Deployment</Heading>
 			<P>For everyone...</P>
 			<List>
 				<Li><a href="/docs/surveys/platform_survey">Platform Survey</a>: Learn how to gather the information necessary to create a new platform</Li>
 			</List>
 		</section>
 		<section>
-			<Heading tag="h3">👨‍💻 Developer Documentation</Heading>
+			<Heading tag="h3">Developer Documentation</Heading>
 			<P
 				>For platform engineers, backend developers, UI integrators, and data engineers contributing
 				to or building on SDL.</P

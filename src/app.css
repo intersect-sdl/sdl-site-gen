@@ -1,7 +1,9 @@
 @import 'tailwindcss';
-
 @plugin '@tailwindcss/typography';
 @plugin 'flowbite/plugin';
+
+@config "../tailwind.config.js";
+
 @source "../node_modules/flowbite";
 @source "../node_modules/flowbite-svelte/dist";
 @source "../node_modules/flowbite-svelte-icons/dist";
@@ -68,11 +70,9 @@
       Segoe UI Emoji,
       Segoe UI Symbol,
       Noto Color Emoji;
-    line-height: 1.5;
     -moz-tab-size: 4;
     tab-size: 4;
   }
-
   .related-components,
   .references {
     @apply flex w-full flex-wrap;
@@ -105,3 +105,44 @@
     all: revert !important;
   }
 } */
+
+/* @layer base {
+  .prose {
+    section * {
+      color: slateblue;
+    }
+
+    p {
+      color: slateblue;
+    }
+
+    h2, h3 {
+      @apply border
+    }
+  }
+} */
+
+@layer base {
+  h1, h2, h3, h4, h5 {
+    margin-block-start: 0.25rem !important;
+    margin-block-end: .25rem !important;
+
+    a {
+      text-decoration: none !important;
+    }
+  }
+}
+
+@theme {
+    --text-base--line-height: calc( var(--text-base) * 1.618);
+    --text-lg--line-height: calc( var(--text-lg) * 1.618);
+    --text-xl--line-height: calc( var(--text-xl) * 1.618);
+    --text-2xl--line-height: calc( var(--text-2xl) * 1.618);
+    --text-3xl--line-height: calc( var(--text-3xl) * 1.618);
+    --text-4xl--line-height: calc( var(--text-4xl) * 1.618);
+    --text-5xl--line-height: calc( var(--text-5xl) * 1.618);
+    --text-6xl--line-height: calc( var(--text-6xl) * 1.618);
+    --text-7xl--line-height: calc( var(--text-7xl) * 1.618);
+    --text-8xl--line-height: calc( var(--text-8xl) * 1.618);
+    --text-9xl--line-height: calc( var(--text-9xl) * 1.618);
+}

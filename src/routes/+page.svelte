@@ -1,4 +1,5 @@
 <script lang="ts">
+	import '../app.css';
 	import type { PageProps } from './$types';
 	import { Card, Heading, Li, List, P } from 'flowbite-svelte';
 	import { MetaTags } from 'svelte-meta-tags';
@@ -17,15 +18,15 @@
 </svelte:head>
 
 <main class="mx-auto max-w-5xl">
-	<article class="prose lg:prose-xl prose-slate dark:prose-invert ">
+	<article class="prose prose-slate dark:prose-invert max-w-none">
 		<section>
 			<Heading tag="h2">What is SDL?</Heading>
-			<p>
-				The Scientific Data Layer (SDL) is a system-of-systems architecture that enables seamless
+			<P>
+				The INTERSECT Scientific Data Layer (SDL) is a system-of-systems architecture that enables seamless
 				scientific data management using semantic web technologies. Built with a microservices
 				approach and linked data principles, SDL empowers researchers, developers, and institutions
 				to manage, explore, and interlink scientific knowledge with precision and purpose.
-			</p>
+			</P>
 			<section>
 				<Heading tag="h3">Why Scientific Data Management Is Challenging</Heading>
 				<P>

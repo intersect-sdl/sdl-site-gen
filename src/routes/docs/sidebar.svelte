@@ -10,8 +10,6 @@
 	let isOpen = $state(false);
 	const closeSidebar = sidebarUi.close;
 	const itemClass = 'flex-1';
-
-	let docGroups = [];
 </script>
 
 <div class="relative">
@@ -20,7 +18,7 @@
 		backdrop={false}
 		{isOpen}
 		{closeSidebar}
-		class="lg:w-96 z-50"
+		class="z-50 lg:w-96"
 		position="absolute"
 		activeClass="p-2"
 		nonActiveClass="p-2"

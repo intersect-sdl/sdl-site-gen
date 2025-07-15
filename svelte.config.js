@@ -5,6 +5,10 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 const config = {
 	preprocess: [doc_gen(), vitePreprocess()],
 	kit: {
+		alias: {
+			"docs/": "../../docs/",
+			"platforms/": "../../platforms/"
+		},
 		adapter: adapter({
 			// default options are shown. On some platforms
 			// these options are set automatically — see below

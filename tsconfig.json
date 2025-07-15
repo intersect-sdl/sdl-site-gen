@@ -10,6 +10,7 @@
 		"outDir": "../sdl-site/dist",
 	},
 	"include": [
+		"../../../platforms/**/*.md",
 		"../../../docs/**/*.md",
 		"../sdl-site/src/site.config.ts",
 		"../sdl-site/src"

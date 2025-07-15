@@ -1,19 +1,31 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { DarkMode, Navbar, NavBrand, NavLi, NavUl, NavHamburger } from 'flowbite-svelte';
+	import {
+		DarkMode,
+		Navbar,
+		NavBrand,
+		NavLi,
+		NavUl,
+		NavHamburger,
+		Dropdown,
+		DropdownItem,
+		DropdownDivider
+	} from 'flowbite-svelte';
+	import { ChevronDownOutline } from 'flowbite-svelte-icons';
 	let activeUrl = $derived(page.url.pathname);
 
 	let spanClass =
 		'hidden self-center whitespace-nowrap text-2xl font-semibold text-gray-900 lg:block dark:text-white';
+
+	let headerClass =
+		'z-60 sticky top-0 border-b border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900';
 </script>
 
-<header
-	class="z-60 sticky top-0 mx-auto w-full flex-none border-b border-gray-200 bg-white dark:border-gray-600 dark:bg-gray-900"
->
+<header class={headerClass}>
 	<Navbar
 		color="default"
-		class="flex w-full items-center justify-between px-4 py-2"
-		navContainerClass="m-0 flex w-full justify-between"
+		class="w-full px-4 py-2"
+		navContainerClass="mx-0 flex w-full justify-between"
 	>
 		<NavBrand href="/" class="pl-0 lg:pl-0">
 			<span class={spanClass}
@@ -31,7 +43,26 @@
 			ulClass="flex flex-col lg:flex-row lg:ml-0 text-sm font-medium text-gray-900 dark:text-gray-300 gap-4"
 		>
 			<NavLi class="lg:mb-0 lg:px-2" href="/">Home</NavLi>
-			<NavLi class="lg:mb-0 lg:px-2" href="/docs">Documentation</NavLi>
+			<NavLi class="lg:mb-0 lg:px-2">
+				Documentation
+				<ChevronDownOutline class="text-primary-800 ms-2 inline h-6 w-6 dark:text-white" />
+			</NavLi>
+			<Dropdown simple class="w-44">
+				<DropdownItem href="/docs">Overview</DropdownItem>
+				<DropdownItem href="/docs/scientific_data">Scientific Data</DropdownItem>
+				<DropdownItem href="/docs/architecture">SDL Architecture</DropdownItem>
+				<DropdownDivider />
+				<DropdownItem href="/">User Documentation</DropdownItem>
+			</Dropdown>
+			<NavLi class="lg:mb-0 lg:px-2">
+				Platforms
+				<ChevronDownOutline class="text-primary-800 ms-2 inline h-6 w-6 dark:text-white" />
+			</NavLi>
+			<Dropdown simple class="w-44">
+				<DropdownItem href="/platforms">Platforms</DropdownItem>
+				<DropdownItem href="/platforms/acl">Autonomous Chemistry Laboratory</DropdownItem>
+				<DropdownItem href="/platforms/bessd">BESSD</DropdownItem>
+			</Dropdown>
 		</NavUl>
 	</Navbar>
 </header>

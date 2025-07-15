@@ -7,7 +7,22 @@
 
 	let title = data.post.meta.title;
 	let description = data.post.meta.description;
-	let sidebarClass = "top-0 right-0 left-auto lg:w-96";
+	let sidebarClass = 'top-0 right-0 left-auto lg:w-96';
+
+	export const RDF_PREFIXES = {
+		dct: 'http://purl.org/dc/terms/',
+		spar: 'http://purl.org/spar/',
+		doco: 'http://purl.org/spar/doco/',
+		schema: 'http://schema.org/'
+	};
+
+	export function prefixAttributes() {
+		return Object.entries(RDF_PREFIXES)
+			.map(([prefix, uri]) => `${prefix}: "${uri}"`)
+			.join(' ');
+	}
+
+	let _attr = prefixAttributes();
 </script>
 
 <!-- SEO -->
@@ -21,33 +36,40 @@
 
 <main>
 	{#if data.post.meta.toc}
-	<div class="relative">
-	<Sidebar
-		backdrop={false}
-		class={sidebarClass}
-		position="absolute"
-		activeClass="p-2"
-		nonActiveClass="p-2"
-	>
-		<SidebarGroup>
-			<SidebarBrand>
-				<span class="ml-2 self-center text-xl font-semibold whitespace-nowrap dark:text-white">On this Page:</span>
-			  </SidebarBrand>
-			{#each data.post.meta.toc as tocEntry}
-					<SidebarItem
-						label={tocEntry.value}
-						spanClass="ms-3 overvlow-crop"
-						href={tocEntry.value}
-					/>
-			{/each}
-		</SidebarGroup>
-	</Sidebar>
-	</div>
+		<div class="relative">
+			<Sidebar
+				backdrop={false}
+				class={sidebarClass}
+				position="absolute"
+				activeClass="p-2"
+				nonActiveClass="p-2"
+			>
+				<SidebarGroup>
+					<SidebarBrand>
+						<span class="ml-2 self-center whitespace-nowrap text-xl font-semibold dark:text-white"
+							>On this Page:</span
+						>
+					</SidebarBrand>
+					{#each data.post.meta.toc as tocEntry}
+						<SidebarItem
+							label={tocEntry.value}
+							spanClass="ms-3 overvlow-crop"
+							href={tocEntry.value}
+						/>
+					{/each}
+				</SidebarGroup>
+			</Sidebar>
+		</div>
 	{/if}
-	<article class="prose prose-slate dark:prose-invert max-w-none mr-64 ml-64 lg:mr-96 lg:ml-96 p-4">
+	<article
+		typeof="doco:Document"
+		resource="http://purl.org/spar/doco/"
+		class="prose prose-slate dark:prose-invert ml-64 mr-64 max-w-none p-4 p-4 lg:ml-96 lg:mr-96"
+		prefix={_attr}
+	>
 		<!-- Title -->
 		<hgroup>
-			<h1>{data.post.meta.title}</h1>
+			<h1 property="dct:title">{data.post.meta.title}</h1>
 		</hgroup>
 
 		<!-- Tags -->
