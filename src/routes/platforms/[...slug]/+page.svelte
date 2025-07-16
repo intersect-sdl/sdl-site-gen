@@ -18,7 +18,7 @@
 
 	export function prefixAttributes() {
 		return Object.entries(RDF_PREFIXES)
-			.map(([prefix, uri]) => `${prefix}: "${uri}"`)
+			.map(([prefix, uri]) => `${prefix}: ${uri}`)
 			.join(' ');
 	}
 

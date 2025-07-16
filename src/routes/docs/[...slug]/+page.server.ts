@@ -5,6 +5,7 @@ import { getPageBySlug, getEntries } from '@sdl/doc-gen';
 export const prerender = true;
 
 export const load = async ({ params }) => {
+  console.log('docs / server_load: ', params);
   const post = await getPageBySlug('../../../docs/', params.slug);
   if (!post) {
     console.error(`No post with slug "${params.slug}" found.`);

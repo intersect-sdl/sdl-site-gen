@@ -76,7 +76,7 @@
 		{#if data.post.meta.tags}
 			<div class="tags">
 				{#each data.post.meta.tags as category}
-					<span class="surface-4">&num;{category}</span>
+					<span class="mr-1 rounded-lg bg-gray-200 px-2 py-1">&num;{category}</span>
 				{/each}
 			</div>
 		{/if}
