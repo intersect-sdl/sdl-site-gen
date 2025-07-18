@@ -23,6 +23,8 @@
 	}
 
 	let _attr = prefixAttributes();
+
+	console.log(data.post.meta.toc)
 </script>
 
 <!-- SEO -->
@@ -54,7 +56,7 @@
 						<SidebarItem
 							label={tocEntry.value}
 							spanClass="ms-3 overvlow-crop"
-							href={tocEntry.slug}
+							href={tocEntry.href}
 						/>
 					{/each}
 				</SidebarGroup>

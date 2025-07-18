@@ -19,6 +19,10 @@
 
 	let headerClass =
 		'z-60 sticky top-0 border-b border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900';
+
+	let isOpenDoc = $state(false);
+	let isOpen = $state(false);
+
 </script>
 
 <header class={headerClass}>
@@ -47,21 +51,21 @@
 				Documentation
 				<ChevronDownOutline class="text-primary-800 ms-2 inline h-6 w-6 dark:text-white" />
 			</NavLi>
-			<Dropdown simple class="w-44">
-				<DropdownItem href="/docs">Overview</DropdownItem>
-				<DropdownItem href="/docs/scientific_data">Scientific Data</DropdownItem>
-				<DropdownItem href="/docs/architecture">SDL Architecture</DropdownItem>
+			<Dropdown simple class="w-44" bind:isOpen={isOpenDoc}>
+				<DropdownItem href="/docs" onclick={() => (isOpenDoc = false)}>Overview</DropdownItem>
+				<DropdownItem href="/docs/scientific_data" onclick={() => (isOpenDoc = false)}>Scientific Data</DropdownItem>
+				<DropdownItem href="/docs/architecture" onclick={() => (isOpenDoc = false)}>SDL Architecture</DropdownItem>
 				<DropdownDivider />
-				<DropdownItem href="/">User Documentation</DropdownItem>
+				<DropdownItem href="/" onclick={() => (isOpenDoc = false)}>User Documentation</DropdownItem>
 			</Dropdown>
 			<NavLi class="lg:mb-0 lg:px-2">
 				Platforms
 				<ChevronDownOutline class="text-primary-800 ms-2 inline h-6 w-6 dark:text-white" />
 			</NavLi>
-			<Dropdown simple class="w-44">
-				<DropdownItem href="/platforms">Platforms</DropdownItem>
-				<DropdownItem href="/platforms/acl">Autonomous Chemistry Laboratory</DropdownItem>
-				<DropdownItem href="/platforms/bessd">BESSD</DropdownItem>
+			<Dropdown simple class="w-44" bind:isOpen>
+				<DropdownItem href="/platforms" onclick={() => (isOpen = false)}>Platforms</DropdownItem>
+				<DropdownItem href="/platforms/acl" onclick={() => (isOpen = false)}>Autonomous Chemistry Laboratory</DropdownItem>
+				<DropdownItem href="/platforms/bessd" onclick={() => (isOpen = false)}>BESSD</DropdownItem>
 			</Dropdown>
 		</NavUl>
 	</Navbar>

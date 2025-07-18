@@ -146,6 +146,11 @@
 								>Architecture Overview</a
 							>
 						</li>
+						<li>
+							<a href="/docs/sdl_services" class="text-blue-600 hover:underline"
+								>Architecture Services</a
+							>
+						</li>
 						<li><a href="/docs/api" class="text-blue-600 hover:underline">API Reference</a></li>
 						<li>
 							<a href="/docs/ontology_integration" class="text-blue-600 hover:underline"
