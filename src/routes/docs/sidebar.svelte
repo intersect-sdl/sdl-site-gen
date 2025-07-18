@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { goto } from '$app/navigation'
+	import { goto } from '$app/navigation';
 	import {
 		Sidebar,
 		SidebarGroup,
@@ -52,8 +52,7 @@
 	const itemClass = 'flex-1';
 
 	const handleClick = () => {
-		alert("Hello from SidebarDropdownWrapper.");
-		goto("/docs/entity_overview");
+		goto('/docs/entity_overview');
 	};
 </script>
 
