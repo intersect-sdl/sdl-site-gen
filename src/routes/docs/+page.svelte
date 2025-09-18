@@ -1,14 +1,11 @@
 <script lang="ts">
 	import '../../app.css';
 	import { Li, List, Heading, P } from 'flowbite-svelte';
-	import { MetaTags } from 'svelte-meta-tags';
 
 	let title = 'Scientific Data Layer Documentation';
 	let description =
 		'The Scientific Data Layer (SDL) is a modular, ontology-driven platform for managing, cataloging, and publishing scientific data using FAIR principles, Linked Data standards, and microservice-based architecture.';
 </script>
-
-<MetaTags {title} {description} />
 
 <main>
 	<article class="prose prose-slate dark:prose-invert max-w-none ml-64 lg:ml-96 mr-64 lg:mr-96">
@@ -72,11 +69,11 @@
 			>
 			<List>
 				<Li
-					><a href="/docs/architecture">Architecture Overview</a>: Understand the modular design and
+					><a href="/docs/architecture_overview">Architecture Overview</a>: Understand the modular design and
 					service boundaries</Li
 				>
 				<Li
-					><a href="/docs/backend/architecture">Backend Architecture Overview</a>:Overview of scalable scientific data management across a system-of-systems (SoS) architecture</Li
+					><a href="/docs/backend_architecture">Backend Architecture Overview</a>:Overview of scalable scientific data management across a system-of-systems (SoS) architecture</Li
 				>
 				<Li><a href="/docs/api">API Reference</a>: Endpoints for interacting with SDL services</Li>
 				<Li
@@ -84,7 +81,7 @@
 					domain ontologies</Li
 				>
 				<Li
-					><a href="/docs/namespace">RDF Namespaces</a>: Overview of core and extended vocabularies</Li
+					><a href="/docs/ontologies">RDF Ontologies in SDL</a>: Overview of core and extended vocabularies</Li
 				>
 				<Li
 					><a href="/docs/entity_overview">Semantic Classes</a>: Common resource types and how they

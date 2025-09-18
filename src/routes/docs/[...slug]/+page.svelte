@@ -1,7 +1,6 @@
 <script lang="ts">
 	import '../../../app.css';
 	import type { PageData } from './$types';
-	import { MetaTags } from 'svelte-meta-tags';
 	import { Sidebar, SidebarBrand, SidebarGroup, SidebarItem } from 'flowbite-svelte';
 	let { data }: { data: PageData } = $props();
 
@@ -33,8 +32,6 @@
 	<meta property="og:type" content="article" />
 	<meta property="og:title" content={data.post.meta.title} />
 </svelte:head>
-
-<MetaTags {title} {description} />
 
 <main>
 	{#if data.post.meta.toc}

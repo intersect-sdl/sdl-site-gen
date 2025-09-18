@@ -1,20 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { Card, Heading, Li, List, P } from 'flowbite-svelte';
-	import { MetaTags } from 'svelte-meta-tags';
-
-	let title = 'Scientific Data Layer';
-	let description =
-		'The Scientific Data Layer (SDL) is a modular, ontology-driven platform for managing, cataloging, and publishing scientific data using FAIR principles, Linked Data standards, and microservice-based architecture.';
-
-	//let mainStyle = "min-w-0 flex-auto divide-y md:ml-64 lg:static lg:ml-96 lg:max-h-full lg:overflow-visible dark:divide-gray-700";
 </script>
-
-<MetaTags {title} {description} />
-
-<svelte:head>
-	<title>Scientific Data Layer (SDL)</title>
-</svelte:head>
 
 <main class="mx-auto max-w-5xl">
 	<article class="prose prose-slate dark:prose-invert max-w-none">
@@ -40,8 +27,7 @@
 					<Li>Annotate with consistent metadata</Li>
 					<Li>Track across evolving experiments or publications</Li>
 				</List>
-				<P
-					>Traditional data repositories often fail to meet the needs of interdisciplinary teams
+				<P>Traditional data repositories often fail to meet the needs of interdisciplinary teams
 					working with complex data life cycles and distributed infrastructures.
 				</P>
 			</section>
@@ -54,16 +40,14 @@
 						><b>Ontologies</b> SDL supports domain-specific vocabularies (e.g., DCAT, SSN, PROV, DoCO)for
 						meaningful classification
 					</Li>
-					<Li
-						><b>Modular Microservices</b> Each capability (cataloging, storage, provenance, content management)
+					<Li><b>Modular Microservices</b> Each capability (cataloging, storage, provenance, content management)
 						is handled by a dedicated service
 					</Li>
 					<Li>
 						<b>Workspace Model</b> Researchers organize content semantically within shareable, customizable
 						spaces
 					</Li>
-					<Li
-						><b>Dynamic UI</b> Interfaces render data and metadata based on RDF types, enabling flexible,
+					<Li><b>Dynamic UI</b> Interfaces render data and metadata based on RDF types, enabling flexible,
 						reusable tools
 					</Li>
 				</List>
@@ -86,8 +70,7 @@
 						value
 					</Li>
 				</List>
-				<P
-					>By embedding FAIR principles into the platform’s architecture, SDL enables more
+				<P>By embedding FAIR principles into the platform’s architecture, SDL enables more
 					collaborative, transparent, and durable science.
 				</P>
 			</section>
@@ -123,51 +106,56 @@
 				<Card class="px-8">
 					<h3 class="mt-0">For Users</h3>
 					<List tag="ul" class="mb-0">
-						<li>
+						<Li>
 							<a href="/docs/user/user_guide" class="text-blue-600 hover:underline">User Guide</a>
-						</li>
-						<li>
+						</Li>
+						<Li>
 							<a href="/docs/user/workspaces_navigation" class="text-blue-600 hover:underline"
 								>Workspaces & Navigation</a
 							>
-						</li>
-						<li>
+						</Li>
+						<Li>
 							<a href="/docs/user/semantic_editing" class="text-blue-600 hover:underline"
 								>Semantic Content Blocks</a
 							>
-						</li>
+						</Li>
 					</List>
 				</Card>
 				<Card class="px-8">
 					<h3 class="mt-0">For Developers</h3>
 					<List tag="ul" class="mb-0">
-						<li>
-							<a href="/docs/architecture" class="text-blue-600 hover:underline"
+						<Li>
+							<a href="/docs/architecture_overview" class="text-blue-600 hover:underline"
 								>Architecture Overview</a
 							>
-						</li>
-						<li>
+						</Li>
+						<Li>
 							<a href="/docs/sdl_services" class="text-blue-600 hover:underline"
 								>Architecture Services</a
 							>
-						</li>
-						<li><a href="/docs/api" class="text-blue-600 hover:underline">API Reference</a></li>
-						<li>
+						</Li>
+						<Li>
+							<a href="/docs/api" class="text-blue-600 hover:underline">API Reference</a>
+						</Li>
+						<Li>
 							<a href="/docs/ontology_integration" class="text-blue-600 hover:underline"
 								>Ontology Integration</a
 							>
-						</li>
-						<li>
+						</Li>
+						<Li>
 							<a
 								href="/storybook"
 								target="_blank"
 								rel="external"
 								class="text-blue-600 hover:underline">Component Library (Storybook)</a
 							>
-						</li>
+						</Li>
 					</List>
 				</Card>
 			</div>
 		</section>
 	</article>
 </main>
+
+<style>
+</style>

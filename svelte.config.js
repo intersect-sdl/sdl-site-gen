@@ -3,12 +3,23 @@ import { doc_gen } from '@sdl/doc-gen';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 const config = {
-	preprocess: [doc_gen(), vitePreprocess()],
+	preprocess: [
+		vitePreprocess({ script: true }),
+		doc_gen({
+			paths: {
+				basePath: process.env.PROJECT_ROOT || '/Users/x8q/Projects/INTERSECT/ACL/',
+				contentRoots: ['docs', 'platforms'],
+				slugPrefixes: ['/docs/', '/platforms/'],
+				fileExtensions: ['md', 'mdx']
+			}
+		})
+	],
 	kit: {
-		alias: {
-			"docs/": "../../docs/",
-			"platforms/": "../../platforms/"
-		},
+		//alias: {
+		//	"$libs": ""
+		// 	"docs/": "../../docs/",
+		// 	"platforms/": "../../platforms/"
+		//},
 		adapter: adapter({
 			// default options are shown. On some platforms
 			// these options are set automatically — see below
@@ -16,10 +27,19 @@ const config = {
 			assets: 'build',
 			fallback: undefined,
 			precompress: false,
-			strict: true
+			strict: false
 		})
 	},
 	extensions: ['.svelte', '.md']
+	// onError: ({ status, path, referrer, referenceType }) => {
+	// 	if (path.startsWith('/docs/')) {
+	// 		// Skip prerendering for missing doc pages
+	// 		if (status === 404 || status === 500) {
+	// 			return;
+	// 		}
+	// 	}
+	// 	throw new Error(`${status} ${path}${referrer ? ` (${referenceType} from ${referrer})` : ''}`);
+	// }
 };
 
 export default config;

@@ -22,13 +22,13 @@
 
 	type PageEntry = {
 		content: string;
-		metadata: {
+		meta: {
 			title: string;
 			slug: string;
 		};
 	};
 
-	type GroupedPageEntries = Record<string, FileEntry[]>;
+	type GroupedPageEntries = Record<string, PageEntry[]>;
 
 	function groupPathsByDirectory(posts: PageEntry[]): GroupedPageEntries {
 		const groups: GroupedPageEntries = {};
@@ -63,9 +63,8 @@
 		{isOpen}
 		{closeSidebar}
 		class="z-50 lg:w-96"
+		classes={{ nonactive: "p-2", active: "p-2" }}
 		position="absolute"
-		activeClass="p-2"
-		nonActiveClass="p-2"
 	>
 		<SidebarGroup>
 			<SidebarDropdownWrapper label="SDL Documentation" btnClass="p-2">
@@ -85,7 +84,6 @@
 					{/if}
 				{/each}
 			</SidebarDropdownWrapper>
-
 			<SidebarDropdownWrapper label="SDL Entities" btnClass="p-2" onclick={handleClick}>
 				{#snippet icon()}
 					<ObjectsColumnOutline

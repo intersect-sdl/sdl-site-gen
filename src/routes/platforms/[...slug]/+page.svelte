@@ -41,8 +41,7 @@
 				backdrop={false}
 				class={sidebarClass}
 				position="absolute"
-				activeClass="p-2"
-				nonActiveClass="p-2"
+				classes={{ nonactive: "p-2", active: "p-2" }}
 			>
 				<SidebarGroup>
 					<SidebarBrand>

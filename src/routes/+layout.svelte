@@ -1,15 +1,22 @@
 <script lang="ts">
 	import '../app.css';
+	import Footer from './footer.svelte';
 	import Header from './header.svelte';
 
 	let { children } = $props();
 </script>
 
-<Header />
+<div class="min-h-screen flex flex-col">
+	<!-- Skip to main content link for screen readers -->
+	<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 bg-blue-600 text-white p-2 z-50">
+		Skip to main content
+	</a>
+	
+	<Header />
+	
+	<div id="main-content" class="flex-1">
+		{@render children()}
+	</div>
 
-{@render children()}
-
-<footer class="py-6 text-center text-slate-500">
-	&copy; 2025 INTERSECT Scientific Data Layer (SDL) Team & Oak Ridge National Laboratory. All rights
-	reserved.
-</footer>
+	<Footer />
+</div>

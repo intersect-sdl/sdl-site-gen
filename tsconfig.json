@@ -8,13 +8,18 @@
 		"declaration": true,
 		"declarationMap": true,
 		"outDir": "../sdl-site/dist",
+		"skipLibCheck": true,
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"allowSyntheticDefaultImports": true,
+		"strict": true
 	},
 	"include": [
-		"../../../platforms/**/*.md",
-		"../../../docs/**/*.md",
-		"../sdl-site/src/site.config.ts",
+		"vite.config.ts",
+		// "../../../platforms/**/*.md",
+		// "../../../docs/**/*.md",
 		"../sdl-site/src"
-	]
+, "../sdl-docs/src/routes/docs", "../sdl-docs/src/routes/+layout.server.ts"	]
 	// Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
 	// except $lib which is handled by https://svelte.dev/docs/kit/configuration#files
 	//
