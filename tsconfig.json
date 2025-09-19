@@ -1,6 +1,5 @@
 {
 	"extends": [
-		"../../tsconfig.base.json",
 		"./.svelte-kit/tsconfig.json"
 	],
 	"compilerOptions": {
@@ -18,8 +17,7 @@
 		"vite.config.ts",
 		// "../../../platforms/**/*.md",
 		// "../../../docs/**/*.md",
-		"../sdl-site/src"
-, "../sdl-docs/src/routes/docs", "../sdl-docs/src/routes/+layout.server.ts"	]
+	]
 	// Path aliases are handled by https://svelte.dev/docs/kit/configuration#alias
 	// except $lib which is handled by https://svelte.dev/docs/kit/configuration#files
 	//
