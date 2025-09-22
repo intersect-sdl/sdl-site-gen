@@ -8,7 +8,7 @@
 </script>
 
 <main>
-	<article class="prose prose-slate dark:prose-invert max-w-none ml-64 lg:ml-96 mr-64 lg:mr-96">
+	<article class="prose prose-slate dark:prose-invert max-w-none ml-64 lg:ml-96 mr-64 p-4 lg:mr-96">
 		<Heading tag="h2">Welcome to the SDL Documentation</Heading>
 		<P
 			>The Scientific Data Layer (SDL) provides a flexible and extensible ecosystem for managing
