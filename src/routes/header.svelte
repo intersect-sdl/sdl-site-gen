@@ -51,11 +51,11 @@
 				</span>
 			</NavBrand>
 		</div>
-		<div class="bg-nav w-full">
+		<div class="bg-nav w-full p-0">
 			<NavUl
 				{activeUrl}
 				classes={{
-					ul: 'flex flex-col lg:flex-row lg:ml-0 text-sm font-medium gap-4',
+					ul: 'flex flex-col lg:flex-row lg:ml-0 text-sm font-medium gap-4 p-0 m-0',
 					active: 'nav-item-active',
 				}}
 			>

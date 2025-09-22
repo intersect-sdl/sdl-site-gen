@@ -6,10 +6,16 @@
   "types": "dist/index.d.ts",
   "main": "./dist/index.cjs.js",
   "module": "./dist/index.es.js",
+  "bugs": "https://github.com/intersect-sdl/sdl-site-gen/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/intersect-sdl/sdl-site-gen.git"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
+    "prepare": "svelte-kit sync",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "format": "prettier --write .",
@@ -65,7 +71,8 @@
     "@csstools/css-calc": "^2.1.4",
     "@csstools/css-parser-algorithms": "^3.0.5",
     "@csstools/css-tokenizer": "^3.0.4",
-    "@sdl/doc-gen": "github:intersect-sdl/sdl-doc-gen#main",
+    "@sdl/doc-gen": "workspace:*",
+    "@sdl/bpmn": "workspace:*",
     "@types/node": "^24.0.0",
     "bpmn-js": "^17.11.1",
     "css-select": "^6.0.0",

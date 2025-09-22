@@ -33,8 +33,8 @@
 	function groupPathsByDirectory(posts: PageEntry[]): GroupedPageEntries {
 		const groups: GroupedPageEntries = {};
 		for (const post of posts) {
-			const parts = post.meta.slug.slice(6).split('/');
-			const dir = parts.length > 1 ? parts[0] : '__root__';
+			const parts = post.meta.slug.split('/');
+			const dir = parts.length > 1 ? parts[0] : 'docs';
 			if (!groups[dir]) {
 				groups[dir] = [];
 			}
@@ -44,7 +44,6 @@
 	}
 
 	let nav_groups = $derived(groupPathsByDirectory(data.posts));
-
 	let activeUrl = $derived(page.url.pathname);
 	const sidebarUi = uiHelpers();
 	let isOpen = $state(false);
@@ -67,38 +66,37 @@
 		position="absolute"
 	>
 		<SidebarGroup>
-			<SidebarDropdownWrapper label="SDL Documentation" btnClass="p-2">
-				{#snippet icon()}
+			{#snippet icon()}
 					<BookOutline
 						class="h-5 w-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"
 					/>
 				{/snippet}
-				{#each nav_groups.__root__ as entry}
+				{#each nav_groups.docs as entry}
 					{#if entry && entry.meta && entry.meta.title && entry.meta.slug}
 						<SidebarItem
 							label={entry.meta.title}
 							class={itemClass}
 							spanClass="ms-3 overvlow-crop"
-							href={entry.meta.slug}
+							href={activeUrl.startsWith('/docs') ? `/docs/${entry.meta.slug}` : `/${entry.meta.slug}`}
 						/>
 					{/if}
 				{/each}
-			</SidebarDropdownWrapper>
-			<SidebarDropdownWrapper label="SDL Entities" btnClass="p-2" onclick={handleClick}>
-				{#snippet icon()}
-					<ObjectsColumnOutline
-						class="h-5 w-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"
-					/>
-				{/snippet}
-				{#each nav_groups.entities as entry}
-					<SidebarItem
-						label={entry.meta.title}
-						class={itemClass}
-						spanClass="ms-3 overvlow-crop"
-						href={entry.meta.slug}
-					/>
-				{/each}
-			</SidebarDropdownWrapper>
+			
+				<SidebarDropdownWrapper label="SDL Entities" btnClass="p-2" onclick={handleClick}>
+					{#snippet icon()}
+						<ObjectsColumnOutline
+							class="h-5 w-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"
+						/>
+					{/snippet}
+					{#each nav_groups.entities as entry}
+						<SidebarItem
+							label={entry.meta.title}
+							class={itemClass}
+							spanClass="ms-3 overvlow-crop"
+							href={`/docs/${entry.meta.slug}`}
+						/>
+					{/each}
+				</SidebarDropdownWrapper>
 		</SidebarGroup>
 	</Sidebar>
 </div>

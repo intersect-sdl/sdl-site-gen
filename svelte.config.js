@@ -7,7 +7,7 @@ const config = {
 		vitePreprocess({ script: true }),
 		doc_gen({
 			paths: {
-				basePath: process.env.PROJECT_ROOT || '/Users/x8q/Projects/INTERSECT/ACL/',
+				basePath: process.env.PROJECT_ROOT || '/Users/x8q/Projects/INTERSECT/SDL/documentation',
 				contentRoots: ['docs', 'platforms'],
 				slugPrefixes: ['/docs/', '/platforms/'],
 				fileExtensions: ['md', 'mdx']
@@ -15,11 +15,11 @@ const config = {
 		})
 	],
 	kit: {
-		//alias: {
-		//	"$libs": ""
-		// 	"docs/": "../../docs/",
-		// 	"platforms/": "../../platforms/"
-		//},
+		alias: {
+			//	"$libs": ""
+			$documentation: '../documentation/'
+			// 	"platforms/": "../../platforms/"
+		},
 		adapter: adapter({
 			// default options are shown. On some platforms
 			// these options are set automatically — see below
