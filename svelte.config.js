@@ -28,18 +28,31 @@ const config = {
 			fallback: undefined,
 			precompress: false,
 			strict: false
-		})
+		}),
+		prerender: {
+			handleHttpError: ({ status, path, referrer, referenceType }) => {
+				if (path.startsWith('/docs') || path.startsWith('/platforms')) {
+					// Skip prerendering for missing doc pages
+					if (status === 404 || status === 500) {
+						console.warn(`Skipping prerender for ${status} ${path}${referrer ? ` (${referenceType} from ${referrer})` : ''}`);
+						return;
+					}
+				}
+				throw new Error(`${status} ${path}${referrer ? ` (${referenceType} from ${referrer})` : ''}`);
+			}
+		}
 	},
-	extensions: ['.svelte', '.md']
-	// onError: ({ status, path, referrer, referenceType }) => {
-	// 	if (path.startsWith('/docs/')) {
-	// 		// Skip prerendering for missing doc pages
-	// 		if (status === 404 || status === 500) {
-	// 			return;
-	// 		}
-	// 	}
-	// 	throw new Error(`${status} ${path}${referrer ? ` (${referenceType} from ${referrer})` : ''}`);
-	// }
+	extensions: ['.svelte', '.md'],
+	onError: ({ status, path, referrer, referenceType }) => {
+		if (path.startsWith('/docs/') || path.startsWith('/platforms/')) {
+			// Skip prerendering for missing doc pages
+			if (status === 404 || status === 500) {
+				console.warn(`Skipping prerender for ${status} ${path}${referrer ? ` (${referenceType} from ${referrer})` : ''}`);
+				return;
+			}
+		}
+		throw new Error(`${status} ${path}${referrer ? ` (${referenceType} from ${referrer})` : ''}`);
+	}
 };
 
 export default config;

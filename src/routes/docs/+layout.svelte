@@ -1,11 +1,19 @@
 <script lang="ts">
 	import '../../app.css';
-
-	import Sidebar from './sidebar.svelte';
+	import '@sdl/ui/styles';
+	
+	import type { PageMeta } from '@sdl/doc-gen/'
+	// Use modular import to only bring in the Sidebar component
+	import Sidebar from './Sidebar.svelte';
 
 	let { data, children } = $props();
+	console.log(data.toc as PageMeta[]);
 </script>
 
-<Sidebar {data} />
-
-{@render children()}
+<div class="flex w-full">
+	<Sidebar navItems={data.toc} />
+	
+	<main class="flex flex-1">
+		{@render children()}
+	</main>
+</div>

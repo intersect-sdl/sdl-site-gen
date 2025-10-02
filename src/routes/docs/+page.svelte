@@ -1,109 +1,76 @@
 <script lang="ts">
 	import '../../app.css';
-	import { Li, List, Heading, P } from 'flowbite-svelte';
-
 	let title = 'Scientific Data Layer Documentation';
 	let description =
 		'The Scientific Data Layer (SDL) is a modular, ontology-driven platform for managing, cataloging, and publishing scientific data using FAIR principles, Linked Data standards, and microservice-based architecture.';
 </script>
 
 <main>
-	<article class="prose prose-slate dark:prose-invert max-w-none ml-64 lg:ml-96 mr-64 p-4 lg:mr-96">
-		<Heading tag="h2">Welcome to the SDL Documentation</Heading>
-		<P
-			>The Scientific Data Layer (SDL) provides a flexible and extensible ecosystem for managing
+	<article class="prose prose-slate dark:prose-invert max-w-none m-4">
+		<h2>Welcome to the SDL Documentation</h2>
+		<p>The Scientific Data Layer (SDL) provides a flexible and extensible ecosystem for managing
 			scientific data using linked data principles, semantic web technologies, and modular
 			microservices. This documentation is your guide to understanding, using, and extending SDL as
-			a platform for FAIR data and collaborative research.</P
-		>
+			a platform for FAIR data and collaborative research.</p>
 
 		<section>
-			<Heading tag="h3">Overview</Heading>
-			<P>SDL helps</P>
-			<List>
-				<Li>Organize data and metadata semantically using RDF and standard ontologies</Li>
-				<Li>Track provenance, workflows, and content structure</Li>
-				<Li>Enable collaborative editing within workspaces</Li>
-				<Li>Deploy modular services for cataloging, storage, and content management</Li>
-				<Li>Build reusable and dynamic UIs with semantic awareness</Li>
-			</List>
-			<P
-				>Whether you're a researcher, data curator, developer, or administrator, this documentation
+			<h3>Overview</h3>
+			<p>SDL helps</p>
+			<ul>
+				<li>Organize data and metadata semantically using RDF and standard ontologies</li>
+				<li>Track provenance, workflows, and content structure</li>
+				<li>Enable collaborative editing within workspaces</li>
+				<li>Deploy modular services for cataloging, storage, and content management</li>
+				<li>Build reusable and dynamic UIs with semantic awareness</li>
+			</ul>
+			<p>Whether you're a researcher, data curator, developer, or administrator, this documentation
 				provides targeted guidance for your role.
-			</P>
+			</p>
 		</section>
 		<section>
-			<Heading tag="h3">User Documentation</Heading>
-			<P
-				>For researchers, authors, data stewards, and other users working within the SDL interface.</P
-			>
-			<List>
-				<Li
-					><a href="/docs/user/user_guide">User Guide</a>: Learn how to log in, create content, and
-					navigate workspaces</Li
-				>
-				<Li
-					><a href="/docs/user/workspaces_navigation">Workspaces & Navigation</a>: Organize your
-					projects and data semantically</Li
-				>
-				<Li
-					><a href="/docs/user/semantic_editing">Semantic Content Blocks</a>: Use and annotate typed
-					blocks of content</Li
-				>
-				<!-- <Li><a href=/docs/user/searching>Searching and Filtering Data</a>: Find what you need across semantic layers</Li> -->
-				<!-- <Li><a href=/docs/user/import-export>Importing and Exporting</a>: Work with external formats like Turtle, CSV, or JSON-LD</Li> -->
-			</List>
+			<h3>User Documentation</h3>
+			<p>For researchers, authors, data stewards, and other users working within the SDL interface.</p>
+			<ul>
+				<li><a href="/docs/user/user_guide">User Guide</a>: Learn how to log in, create content, and
+					navigate workspaces</li>
+				<li><a href="/docs/user/workspaces_navigation">Workspaces & Navigation</a>: Organize your
+					projects and data semantically</li>
+				<li><a href="/docs/user/semantic_editing">Semantic Content Blocks</a>: Use and annotate typed
+					blocks of content</li>
+			</ul>
 		</section>
 		<section>
-			<Heading tag="h3">Deployment</Heading>
-			<P>For everyone...</P>
-			<List>
-				<Li><a href="/docs/surveys/platform_survey">Platform Survey</a>: Learn how to gather the information necessary to create a new platform</Li>
-			</List>
+			<h3>Deployment</h3>
+			<p>For everyone...</p>
+			<ul>
+				<li><a href="/docs/surveys/platform_survey">Platform Survey</a>: Learn how to gather the information necessary to create a new platform</li>
+			</ul>
 		</section>
 		<section>
-			<Heading tag="h3">Developer Documentation</Heading>
-			<P
-				>For platform engineers, backend developers, UI integrators, and data engineers contributing
-				to or building on SDL.</P
-			>
-			<List>
-				<Li
-					><a href="/docs/architecture_overview">Architecture Overview</a>: Understand the modular design and
-					service boundaries</Li
-				>
-				<Li
-					><a href="/docs/backend_architecture">Backend Architecture Overview</a>:Overview of scalable scientific data management across a system-of-systems (SoS) architecture</Li
-				>
-				<Li><a href="/docs/api">API Reference</a>: Endpoints for interacting with SDL services</Li>
-				<Li
-					><a href="/docs/ontology_integration">Ontology Integration</a>: Use, extend, and align
-					domain ontologies</Li
-				>
-				<Li
-					><a href="/docs/ontologies">RDF Ontologies in SDL</a>: Overview of core and extended vocabularies</Li
-				>
-				<Li
-					><a href="/docs/entity_overview">Semantic Classes</a>: Common resource types and how they
-					shape the UI</Li
-				>
-			</List>
+			<h3>Developer Documentation</h3>
+			<p>For platform engineers, backend developers, UI integrators, and data engineers contributing
+				to or building on SDL.</p>
+				<ul>
+				<li><a href="/docs/architecture_overview">Architecture Overview</a>: Understand the modular design and
+					service boundaries</li>
+				<li><a href="/docs/backend_architecture">Backend Architecture Overview</a>:Overview of scalable scientific data management across a system-of-systems (SoS) architecture</li>
+				<li><a href="/docs/api">API Reference</a>: Endpoints for interacting with SDL services</li>
+				<li><a href="/docs/ontology_integration">Ontology Integration</a>: Use, extend, and align
+					domain ontologies</li>
+				<li><a href="/docs/ontologies">RDF Ontologies in SDL</a>: Overview of core and extended vocabularies</li>
+				<li><a href="/docs/entity_overview">Semantic Classes</a>: Common resource types and how they
+					shape the UI</li>
+			</ul>
 		</section>
 		<section>
-			<Heading tag="h3">Need Help?</Heading>
-			<List>
-				<Li
-					>Visit the <a href="/docs/user/user_faq">FAQ</a> or
-					<a href="https://community.sdl.example.org" rel="external">Community Forum</a></Li
-				>
-				<Li
-					>Report bugs or suggest improvements on <a
-						href="https://code.ornl.gov/intersect/data/acl"
-						rel="external">GitLab</a
-					></Li
-				>
-			</List>
-			<P>We're glad you're here. Let's build better science, together.</P>
+			<h3>Need Help?</h3>
+			<ul>
+				<li>Visit the <a href="/docs/user/user_faq">FAQ</a></li>
+				<li>Report bugs or suggest improvements on <a
+						href="https://github.com/intersect-sdl"
+						rel="external">GitHub</a></li>
+			</ul>
+			<p>We're glad you're here. Let's build better science, together.</p>
 		</section>
 	</article>
 </main>

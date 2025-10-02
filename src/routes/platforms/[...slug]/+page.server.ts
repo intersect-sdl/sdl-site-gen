@@ -11,9 +11,9 @@ export const load = async ({ params }) => {
   
   // Track route dependencies for incremental builds
   const routePath = `${params.slug}`;
-  const contentFile = path.resolve(`../../../platforms/${params.slug}.md`);
+  const contentFile = path.resolve(`../documentation/platforms/${params.slug}.md`);
   
-  const post = await getPageBySlug('../../../platforms/', params.slug);
+  const post = await getPageBySlug('../documentation/platforms/', params.slug);
   if (!post) {
     console.error(`No post with slug "${params.slug}" found.`);
     throw error(404, `No post with slug "${params.slug}" found.`);

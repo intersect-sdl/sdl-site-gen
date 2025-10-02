@@ -1,7 +1,6 @@
 <script lang="ts">
 	import '../../../app.css';
 	import type { PageData } from './$types';
-	import { Sidebar, SidebarBrand, SidebarGroup, SidebarItem } from 'flowbite-svelte';
 	let { data }: { data: PageData } = $props();
 
 	let title = data.post.meta.title;
@@ -23,7 +22,7 @@
 
 	let _attr = prefixAttributes();
 
-	console.log(data.post.meta.toc)
+	console.log(data.post.meta.toc);
 </script>
 
 <!-- SEO -->
@@ -32,58 +31,42 @@
 	<meta property="og:type" content="article" />
 	<meta property="og:title" content={data.post.meta.title} />
 </svelte:head>
+<article
+	typeof="doco:Document"
+	resource="http://purl.org/spar/doco/"
+	class="prose prose-slate max-w-none p-4"
+	prefix={_attr}
+>
+	<!-- Title -->
+	<hgroup>
+		<h1 property="dct:title">{data.post.meta.title}</h1>
+	</hgroup>
 
-<main>
-	{#if data.post.meta.toc}
-		<div class="relative">
-			<Sidebar
-				backdrop={false}
-				class={sidebarClass}
-				position="absolute"
-				activeClass="p-2"
-				nonActiveClass="p-2"
-			>
-				<SidebarGroup>
-					<SidebarBrand>
-						<span class="ml-2 self-center whitespace-nowrap text-xl font-semibold dark:text-white"
-							>On this Page:</span
-						>
-					</SidebarBrand>
-					{#each data.post.meta.toc as tocEntry}
-						<SidebarItem
-							label={tocEntry.value}
-							spanClass="ms-3 overvlow-crop"
-							href={tocEntry.href}
-						/>
-					{/each}
-				</SidebarGroup>
-			</Sidebar>
+	<!-- Tags -->
+	{#if data.post.meta.tags}
+		<div class="tags">
+			{#each data.post.meta.tags as category}
+				<span class="mr-1 rounded-lg bg-gray-200 px-2 py-1">&num;{category}</span>
+			{/each}
 		</div>
 	{/if}
-	<article
-		typeof="doco:Document"
-		resource="http://purl.org/spar/doco/"
-		class="prose prose-slate dark:prose-invert ml-64 mr-64 max-w-none p-4 p-4 lg:ml-96 lg:mr-96"
-		prefix={_attr}
-	>
-		<!-- Title -->
-		<hgroup>
-			<h1 property="dct:title">{data.post.meta.title}</h1>
-		</hgroup>
 
-		<!-- Tags -->
-		{#if data.post.meta.tags}
-			<div class="tags">
-				{#each data.post.meta.tags as category}
-					<span class="mr-1 rounded-lg bg-gray-200 px-2 py-1">&num;{category}</span>
-				{/each}
-			</div>
-		{/if}
-
-		<!-- Post -->
-		{@html data.post.content}
-	</article>
-</main>
-
-<style>
-</style>
+	<!-- Post -->
+	{@html data.post.content}
+</article>
+{#if data.post.meta.toc}
+	<div class="m-0 w-64 flex-none p-4">
+		<span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white"
+			>On this Page:</span
+		>
+		<ul class="">
+			{#each data.post.meta.toc as tocEntry}
+				<li>
+					<a href={tocEntry.href} class="ms-3 overflow-clip text-primary-700 hover:underline"
+						>{tocEntry.value}</a
+					>
+				</li>
+			{/each}
+		</ul>
+	</div>
+{/if}

@@ -18,25 +18,11 @@ export default defineConfig({
 				drop_debugger: true
 			}
 		},
-		// Code splitting
-		rollupOptions: {
-			output: {
-				manualChunks: {
-					'flowbite': ['flowbite-svelte', 'flowbite-svelte-icons'],
-					'vendor': ['svelte', '@sveltejs/kit']
-				}
-			}
-		}
 	},
 	// Enable asset inlining for small files
 	assetsInclude: ['**/*.svg', '**/*.png', '**/*.jpg', '**/*.jpeg'],
-	// Performance optimizations
-	optimizeDeps: {
-		include: ['flowbite-svelte', 'flowbite-svelte-icons'],
-		force: true
-	},
-	ssr: {
+ 	ssr: {
 		noExternal: ['@sdl/doc-gen'],
-		external: ['bpmn-js']
+		external: ['bpmn-js', '@sdl/ui']
 	}
 });

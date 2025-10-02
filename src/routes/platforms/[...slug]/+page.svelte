@@ -2,7 +2,6 @@
 	import '../../../app.css';
 	import type { PageData } from './$types';
 	import { MetaTags } from 'svelte-meta-tags';
-	import { Sidebar, SidebarBrand, SidebarGroup, SidebarItem } from 'flowbite-svelte';
 	let { data }: { data: PageData } = $props();
 
 	let title = data.post.meta.title;
@@ -34,36 +33,11 @@
 
 <MetaTags {title} {description} />
 
-<main>
-	{#if data.post.meta.toc}
-		<div class="relative">
-			<Sidebar
-				backdrop={false}
-				class={sidebarClass}
-				position="absolute"
-				classes={{ nonactive: "p-2", active: "p-2" }}
-			>
-				<SidebarGroup>
-					<SidebarBrand>
-						<span class="ml-2 self-center whitespace-nowrap text-xl font-semibold dark:text-white"
-							>On this Page:</span
-						>
-					</SidebarBrand>
-					{#each data.post.meta.toc as tocEntry}
-						<SidebarItem
-							label={tocEntry.value}
-							spanClass="ms-3 overvlow-crop"
-							href={tocEntry.href}
-						/>
-					{/each}
-				</SidebarGroup>
-			</Sidebar>
-		</div>
-	{/if}
+<main class="flex w-full max-w-screen">
 	<article
 		typeof="doco:Document"
 		resource="http://purl.org/spar/doco/"
-		class="prose prose-slate dark:prose-invert ml-64 mr-64 max-w-none p-4 p-4 lg:ml-96 lg:mr-96"
+		class="prose prose-slate dark:prose-invert ml-64 max-w-none p-4 lg:mr-96 lg:ml-96"
 		prefix={_attr}
 	>
 		<!-- Title -->
@@ -83,7 +57,20 @@
 		<!-- Post -->
 		{@html data.post.content}
 	</article>
+	{#if data.post.meta.toc}
+		<div class="m-0 w-64 flex-none p-4">
+			<span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white"
+				>On this Page:</span
+			>
+			<ul class="">
+				{#each data.post.meta.toc as tocEntry}
+					<li>
+						<a href={tocEntry.href} class="text-primary-700 ms-3 overflow-clip hover:underline"
+							>{tocEntry.value}</a
+						>
+					</li>
+				{/each}
+			</ul>
+		</div>
+	{/if}
 </main>
-
-<style>
-</style>

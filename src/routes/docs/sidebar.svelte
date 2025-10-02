@@ -1,105 +1,51 @@
 <script lang="ts">
-	import { page } from '$app/state';
-	import { goto } from '$app/navigation';
-	import {
-		Sidebar,
-		SidebarGroup,
-		SidebarItem,
-		SidebarButton,
-		SidebarDropdownWrapper,
-		uiHelpers
-	} from 'flowbite-svelte';
-	import {
-		ChartOutline,
-		BookOutline,
-		MailBoxSolid,
-		UserSolid,
-		ObjectsColumnOutline
-	} from 'flowbite-svelte-icons';
-	import type { stringify } from 'querystring';
+  import type { Snippet } from "svelte";
+  import NavGroup from "./NavGroup.svelte";
 
-	let { data } = $props();
+  interface Props {
+    logo?: string;
+    controls?: Snippet<[any]>;
+    navItems?: any[];
+    footerContent?: string;
+    class?: string;
+    position?: "left" | "right";
+  }
 
-	type PageEntry = {
-		content: string;
-		meta: {
-			title: string;
-			slug: string;
-		};
-	};
+  let {
+    logo = "Logo",
+    controls = null,
+    navItems = [],
+    footerContent = "© 2024 Company Name",
+    class: className = "",
+    position = "left", // 'left' or 'right'
+  } = $props();
 
-	type GroupedPageEntries = Record<string, PageEntry[]>;
-
-	function groupPathsByDirectory(posts: PageEntry[]): GroupedPageEntries {
-		const groups: GroupedPageEntries = {};
-		for (const post of posts) {
-			const parts = post.meta.slug.split('/');
-			const dir = parts.length > 1 ? parts[0] : 'docs';
-			if (!groups[dir]) {
-				groups[dir] = [];
-			}
-			groups[dir].push(post);
-		}
-		return groups;
-	}
-
-	let nav_groups = $derived(groupPathsByDirectory(data.posts));
-	let activeUrl = $derived(page.url.pathname);
-	const sidebarUi = uiHelpers();
-	let isOpen = $state(false);
-	const closeSidebar = sidebarUi.close;
-	const itemClass = 'flex-1';
-
-	const handleClick = () => {
-		goto('/docs/entity_overview');
-	};
+  let items = $derived(navItems);
+  let asideClass = "bg-gray-50 w-80 min-h-screen";
+  let positionClass = $derived.by(() => (position === "left" ? "ml-0" : "mr-2"));
 </script>
 
-<div class="relative">
-	<Sidebar
-		{activeUrl}
-		backdrop={false}
-		{isOpen}
-		{closeSidebar}
-		class="z-50 lg:w-96"
-		classes={{ nonactive: "p-2", active: "p-2" }}
-		position="absolute"
-	>
-		<SidebarGroup>
-			{#snippet icon()}
-					<BookOutline
-						class="h-5 w-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"
-					/>
-				{/snippet}
-				{#each nav_groups.docs as entry}
-					{#if entry && entry.meta && entry.meta.title && entry.meta.slug}
-						<SidebarItem
-							label={entry.meta.title}
-							class={itemClass}
-							spanClass="ms-3 overvlow-crop"
-							href={activeUrl.startsWith('/docs') ? `/docs/${entry.meta.slug}` : `/${entry.meta.slug}`}
-						/>
-					{/if}
-				{/each}
-			
-				<SidebarDropdownWrapper label="SDL Entities" btnClass="p-2" onclick={handleClick}>
-					{#snippet icon()}
-						<ObjectsColumnOutline
-							class="h-5 w-5 text-gray-500 transition duration-75 group-hover:text-gray-900 dark:text-gray-400 dark:group-hover:text-white"
-						/>
-					{/snippet}
-					{#each nav_groups.entities as entry}
-						<SidebarItem
-							label={entry.meta.title}
-							class={itemClass}
-							spanClass="ms-3 overvlow-crop"
-							href={`/docs/${entry.meta.slug}`}
-						/>
-					{/each}
-				</SidebarDropdownWrapper>
-		</SidebarGroup>
-	</Sidebar>
-</div>
+{#snippet navItem(item)}
+  <div class="p-2 w-full flex bg-nav-item hover:border-r border-primary-300">
+    <a href="/docs/{item.slug}" class="w-full flex">{item.title}</a>
+  </div>
+{/snippet}
+
+<aside class={[{ class: className }, asideClass, positionClass]}>
+  <nav class="">
+    <ul class="flex flex-col gap-0 p-0 m-0">
+      {#each items as section}
+        {#if section.children}
+          <NavGroup navGroup={section} />
+        {:else}
+          <li class="m-0 p-0 border-primary-300">
+            {@render navItem(section)}
+          </li>
+        {/if}
+      {/each}
+    </ul>
+  </nav>
+</aside>
 
 <style>
 </style>

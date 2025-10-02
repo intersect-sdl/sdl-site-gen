@@ -1,0 +1,14 @@
+packages:
+  - '../sdl-doc-gen'
+  - '../sdl-bpmn'
+  - '../sdl-ui'
+  - '../sdl-rdf'
+  - '../documentation/'
+ignoredBuiltDependencies:
+  - '@tailwindcss/oxide'
+  - esbuild
+
+onlyBuiltDependencies:
+  - '@sdl/bpmn'
+  - '@sdl/doc-gen'
+  - '@sdl/ui'
